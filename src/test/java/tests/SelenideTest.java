@@ -62,7 +62,6 @@ public class SelenideTest {
         step("Проверить наличие #" + ISSUE + "Issue", () -> {
             $(withText("#" + ISSUE)).should(Condition.exist);
         });
-        attachment("Source", webdriver().driver().source());
     }
 
     @Test
@@ -74,7 +73,6 @@ public class SelenideTest {
         steps.clickOnRepositoryLink(REPOSITORY);
         steps.openIssuesTab();
         steps.shouldSeeIssueWithNumber(ISSUE);
-        steps.takeScreenshot();
     }
 }
 
